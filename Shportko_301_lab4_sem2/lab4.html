@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Functions Hub</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Fira Code', monospace;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(90deg, #00d2ff 0%, #3a7bd5 100%);
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+        }
+
+        .card-node {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 20px;
+            transition: border-color 0.3s;
+        }
+
+        .card-node:hover {
+            border-color: #58a6ff;
+        }
+
+        .card-node h3 {
+            color: #58a6ff;
+            margin-top: 0;
+            font-size: 1rem;
+            border-bottom: 1px solid #30363d;
+            padding-bottom: 10px;
+        }
+
+        input,
+        select {
+            width: calc(100% - 20px);
+            background: #0d1117;
+            border: 1px solid #30363d;
+            color: #f0f6fc;
+            padding: 8px;
+            margin: 5px 0;
+            border-radius: 6px;
+        }
+
+        .trigger-btn {
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .trigger-btn:hover {
+            background-color: #2ea043;
+        }
+
+        .console-out {
+            margin-top: 15px;
+            padding: 10px;
+            background: #010409;
+            border-left: 3px solid #58a6ff;
+            font-size: 0.85rem;
+            min-height: 1.2rem;
+            white-space: pre-line;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <h1 class="header">JS Logic Laboratory</h1>
+
+        <div class="card-node">
+            <h3>Масиви: Очищення</h3>
+            <input type="text" id="data-11" placeholder="Елементи (a, b, a, c)">
+            <button class="trigger-btn" onclick="execUnique()">Обробити</button>
+            <div id="view-11" class="console-out">> Очікування...</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Геометрія: Периметр</h3>
+            <input type="text" id="val-side" placeholder="Довжина">
+            <input type="text" id="val-count" placeholder="Кількість сторін">
+            <button class="trigger-btn" onclick="execPerimeter()">Рахувати</button>
+            <div id="view-2" class="console-out">> 0</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Час: Залишок секунд</h3>
+            <input type="text" id="val-total" placeholder="Всього секунд">
+            <button class="trigger-btn" onclick="execSeconds()">Вирахувати</button>
+            <div id="view-1" class="console-out">> 0s</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Калькулятор</h3>
+            <input type="text" id="v1-8" placeholder="Число А">
+            <input type="text" id="v2-8" placeholder="Число Б">
+            <select id="mode-8">
+                <option value="plus">+</option>
+                <option value="minus">-</option>
+                <option value="times">*</option>
+                <option value="slash">/</option>
+            </select>
+            <button class="trigger-btn" onclick="execCalc()">Run</button>
+            <div id="view-8" class="console-out">> Result</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Матриця 5x5</h3>
+            <button class="trigger-btn" onclick="execMatrix()">Генерувати</button>
+            <div id="view-7" class="console-out">> Matrix output</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Аналіз числа</h3>
+            <input type="text" id="val-9" placeholder="Введіть число">
+            <button class="trigger-btn" onclick="execAnalyze()">Перевірити</button>
+            <div id="view-9" class="console-out">> Stats</div>
+        </div>
+
+        <div class="card-node">
+            <h3>FizzBuzz (Console)</h3>
+            <input type="text" id="val-3" placeholder="Кількість n">
+            <button class="trigger-btn" onclick="execFizzBuzz()">Запуск</button>
+        </div>
+
+        <div class="card-node">
+            <h3>Середнє арифметичне</h3>
+            <input type="text" id="num-a" placeholder="Число 1">
+            <input type="text" id="num-b" placeholder="Число 2">
+            <input type="text" id="num-c" placeholder="Число 3">
+            <button class="trigger-btn" onclick="execAverage()">Обчислити</button>
+            <div id="view-4" class="console-out">> Mean</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Дільники (n, x, y)</h3>
+            <input type="text" id="in-n" placeholder="n">
+            <input type="text" id="in-x" placeholder="x">
+            <input type="text" id="in-y" placeholder="y">
+            <button class="trigger-btn" onclick="execDivCheck()">Check</button>
+            <div id="view-5" class="console-out">> Status</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Генератор масиву</h3>
+            <input type="text" id="in-size" placeholder="Розмір N">
+            <button class="trigger-btn" onclick="execArrayGen()">Створити</button>
+            <div id="view-6" class="console-out">> Stats</div>
+        </div>
+
+        <div class="card-node">
+            <h3>Трансформація (Reverse)</h3>
+            <input type="text" id="data-10" placeholder="1, x, 3, y">
+            <button class="trigger-btn" onclick="execTransform()">Змінити</button>
+            <div id="view-10" class="console-out">> Result</div>
+        </div>
+    </div>
+    <script src="lab4.js"></script>
+</body>
+
+</html>

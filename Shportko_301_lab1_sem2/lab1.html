@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Практика - ЛБ1</title>
+    <style>
+        body {
+            background: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Ubuntu', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .header-title {
+            grid-column: 1 / -1;
+            text-align: left;
+            border-bottom: 2px solid #16213e;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .card {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h3 {
+            margin: 0 0 10px 0;
+            color: #4ecca3;
+        }
+
+        .card small {
+            display: block;
+            margin-bottom: 15px;
+            color: #94a3b8;
+        }
+
+        .action-btn {
+            background: #4ecca3;
+            color: #1a1a2e;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: auto;
+        }
+
+        .display-box {
+            margin-top: 15px;
+            background: #0f3460;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #fff;
+            min-height: 40px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-wrapper">
+        <h1 class="header-title">Робота з JS: Цикли / Умови</h1>
+
+        <div class="card">
+            <h3>Температура</h3>
+            <small>Перерахунок Цельсія у Фаренгейти</small>
+            <button class="action-btn" id="run-5">Конвертувати</button>
+        </div>
+
+        <div class="card">
+            <h3>Прості числа</h3>
+            <small>Пошук значень від 2 до 100</small>
+            <button class="action-btn" id="run-1">Запустити</button>
+            <div class="display-box" id="out-1">Очікування...</div>
+        </div>
+
+        <div class="card">
+            <h3>Дні тижня</h3>
+            <small>Вибір назви за номером (1-7)</small>
+            <button class="action-btn" id="run-6">Обрати номер</button>
+            <div class="display-box" id="out-6">---</div>
+        </div>
+
+        <div class="card">
+            <h3>Парність</h3>
+            <small>Перевірка діапазону 0-10</small>
+            <button class="action-btn" id="run-2">Аналізувати</button>
+            <div class="display-box" id="out-2">---</div>
+        </div>
+
+        <div class="card">
+            <h3>Календар</h3>
+            <small>Пори року та назви місяців</small>
+            <button class="action-btn" id="run-4">Ввести дані</button>
+        </div>
+
+        <div class="card">
+            <h3>Ділення 10000</h3>
+            <small>Цикл до значення < 50</small>
+                    <button class="action-btn" id="run-3">Обчислити</button>
+                    <div class="display-box" id="out-3">Дивіться лог</div>
+        </div>
+    </div>
+    <script src="lab1.js"></script>
+</body>
+
+</html>

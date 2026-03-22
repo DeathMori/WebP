@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Events Lab</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px;
+            color: #444;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        h1 {
+            text-align: right;
+            font-weight: 300;
+            color: #555;
+            border-right: 8px solid #6c5ce7;
+            padding-right: 15px;
+        }
+
+        .section-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 1px solid #fff;
+        }
+
+        .section-card h2 {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            color: #6c5ce7;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .gallery img {
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: 0.3s;
+            filter: grayscale(100%);
+        }
+
+        .gallery img:hover {
+            filter: grayscale(0%);
+            transform: scale(1.05);
+            cursor: crosshair;
+        }
+
+        .link-group {
+            display: flex;
+            gap: 40px;
+        }
+
+        .link-group a {
+            text-decoration: none;
+            color: #0984e3;
+            font-weight: bold;
+            border-bottom: 2px transparent solid;
+        }
+
+        .link-group a:hover {
+            border-color: #0984e3;
+        }
+
+        .input-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        input[type="text"] {
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input[type="text"]:focus {
+            border-color: #6c5ce7;
+        }
+
+        .color-item {
+            width: 80px;
+            height: 80px;
+            border: 3px solid #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+            margin-right: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .status-msg {
+            margin-top: 15px;
+            font-style: italic;
+            color: #e17055;
+            min-height: 20px;
+        }
+
+        .math-text {
+            padding: 10px;
+            background: #f1f2f6;
+            margin: 5px 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main-container">
+        <h1>Події та обробники</h1>
+
+        <div class="section-card">
+            <h2>01. Перемикання кольорів</h2>
+            <div class="color-item"></div>
+            <div class="color-item"></div>
+            <div class="color-item"></div>
+        </div>
+
+        <div class="section-card">
+            <h2>02. Параметри зображень</h2>
+            <div class="gallery">
+                <img src="img1.jpg" id="asset-1">
+                <img src="img2.png" id="asset-2">
+                <img src="img3.png" id="asset-3">
+            </div>
+            <div id="info-board" class="status-msg">Натисніть на фото...</div>
+        </div>
+
+        <div class="section-card">
+            <h2>03. Обробка чисел (текст)</h2>
+            <div class="math-text">двісті тридцять п'ять тисяч</div>
+            <div class="math-text">П'ятсот ДваНадцять</div>
+            <div class="math-text">25</div>
+        </div>
+
+        <div class="section-card">
+            <h2>04. Інтерактивні посилання</h2>
+            <div class="link-group">
+                <a href="https://www.google.com/" class="nav-url">Google</a>
+                <a href="https://www.youtube.com" class="nav-url">YouTube</a>
+                <a href="https://www.instagram.com" class="nav-url">Instagram</a>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h2>05. Логування вводу</h2>
+            <div class="input-row">
+                <input type="text" class="field-entry">
+                <input type="text" class="field-entry">
+                <input type="text" class="field-entry">
+            </div>
+            <p id="monitor-text" class="status-msg">...</p>
+        </div>
+
+        <div class="section-card">
+            <h2>06. Ступенева логіка кліку</h2>
+            <div class="input-row">
+                <input type="text" class="step-input">
+                <input type="text" class="step-input">
+                <input type="text" class="step-input">
+            </div>
+            <p id="alert-status" class="status-msg"></p>
+        </div>
+    </div>
+    <script src="lab2.js"></script>
+</body>
+
+</html>
