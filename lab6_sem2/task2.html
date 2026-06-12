@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання 2 - Електромережа</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            padding: 40px 20px;
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 550px;
+            margin: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        h2 {
+            color: #1e293b;
+            margin-top: 0;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 12px;
+            font-size: 22px;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .result-box {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #3b82f6;
+            margin-top: 25px;
+        }
+
+        .period-res {
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .period-res:last-child {
+            margin-bottom: 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h2>Розрахунок енергобалансу міста</h2>
+        <p>Натисніть кнопку нижче, щоб виконати симуляцію енергомережі та розрахувати фінансові показники для об'єктів.</p>
+        <button onclick="calculateEnergy()">Розрахувати баланс</button>
+        <div id="output" class="result-box" style="display:none;"></div>
+    </div>
+    <script src="task2.js"></script>
+</body>
+
+</html>
